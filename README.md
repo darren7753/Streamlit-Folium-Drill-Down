@@ -2,7 +2,7 @@
 
 Click a region to zoom into it and see its children. Click again to go deeper, and use the breadcrumbs to go back up. The map never reloads or flickers, and panning or zooming never reruns your app.
 
-![Drill-down demo: Indonesia → province → city → district](docs/demo.gif)
+![Drill-down demo: Indonesia → province → city → district](docs/demo-2739fa2b.gif)
 
 This repo is my answer to [streamlit-folium#244: *Can Streamlit Folium support smooth drill-down functionality?*](https://github.com/randyzwitch/streamlit-folium/issues/244). It started as an app hard-coded to my own map. It is now a small, reusable module that works with **any** hierarchy of polygons: country → state → county, region → store area, continent → country, and so on.
 
