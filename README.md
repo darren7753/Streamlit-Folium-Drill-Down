@@ -84,6 +84,7 @@ Numeric columns are summed by default (`aggfunc=`). Recompute ratios such as gro
 | `key` | `"drilldown"` | Use a different key for each map on a page. |
 | `value_label` | column name | Label for tooltips and the legend. |
 | `colors` | yellow → blue | Linear colour scale. It is rescaled to the regions on screen, so every level has contrast. |
+| `border_color` | grey | Outline of the coloured regions. |
 | `tiles` | `"Esri.WorldGrayCanvas"` | Any folium tile name. |
 | `height`, `padding`, `max_zoom`, `fly_duration` | `520`, `20`, `13`, `0.6` | Map size and camera behaviour. |
 | `root_label`, `show_breadcrumbs`, `show_legend`, `legend_format` | | UI around the map. |
@@ -102,7 +103,7 @@ Numeric columns are summed by default (`aggfunc=`). Recompute ratios such as gro
 
 ## Run the demo
 
-The demo drills through Indonesia: province → city → district, coloured by customer growth. Provinces and cities are built from the district boundaries with `build_levels`. All customer numbers in `data/customers_dummy.csv` are **randomly generated** by [`scripts/make_dummy_data.py`](scripts/make_dummy_data.py).
+The demo drills through Indonesia: province → city → district, coloured by customer growth. The metrics, ranking and chart follow the map through `DrillDownResult`, and selecting a row in the ranking drills in through `reset_drilldown`. Provinces and cities are built from the district boundaries with `build_levels`. All customer numbers in `data/customers_dummy.csv` are **randomly generated** by [`scripts/make_dummy_data.py`](scripts/make_dummy_data.py).
 
 ```bash
 uv sync

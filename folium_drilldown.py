@@ -333,6 +333,7 @@ def drilldown_map(
     colors: Sequence[str] = ("#ffffd9", "#41b6c4", "#081d58"),
     missing_color: str = "#d9d9d9",
     context_color: str = "#ececec",
+    border_color: str = "#8a9694",
     tiles: str = "Esri.WorldGrayCanvas",
     height: int = 520,
     padding: int = 20,
@@ -362,6 +363,8 @@ def drilldown_map(
     colors:
         Colours of the linear colour scale (low -> high). The scale is
         recomputed for the regions on screen, so every level has contrast.
+    border_color:
+        Outline colour of the coloured regions.
     coordinate_precision:
         Decimals kept in the coordinates sent to the browser (5 is about
         1 m for lat/lon). ``None`` sends them unrounded.
@@ -431,10 +434,17 @@ def drilldown_map(
     top_bounds = _bounds(top)
     center = [(top_bounds[0][0] + top_bounds[1][0]) / 2, (top_bounds[0][1] + top_bounds[1][1]) / 2]
     m = folium.Map(location=center, zoom_start=4, tiles=tiles, zoom_snap=0.25, **(map_kwargs or {}))
-    # No browser focus rectangle around clicked shapes.
-    m.get_root().header.add_child(Element("<style>.leaflet-interactive:focus{outline:none;}</style>"))
+    # No browser focus rectangle around clicked shapes, and slightly oversized
+    # tiles so fractional zoom levels don't show seams between them.
+    m.get_root().header.add_child(
+        Element(
+            "<style>.leaflet-interactive:focus{outline:none;}"
+            ".leaflet-container img.leaflet-tile{width:256.5px!important;height:256.5px!important;"
+            "mix-blend-mode:normal!important;}</style>"
+        )
+    )
 
-    shape_style = {"color": "#ffffff", "weight": 0.8, "fillOpacity": 0.85}
+    shape_style = {"color": border_color, "weight": 0.8, "fillOpacity": 0.85}
     highlight = {"weight": 2.5, "color": "#222222", "fillOpacity": 0.95}
     top_cmap = _colormap(top[col_of(0)], colors, label_of(0))
     _geojson(
