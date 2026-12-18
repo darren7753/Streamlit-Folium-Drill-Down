@@ -1,11 +1,22 @@
 [server]
 maxMessageSize = 1000
 
-[theme]
-base="light"
-primaryColor="#0458af"
-backgroundColor="#f6f4f2"
-secondaryBackgroundColor="#f0f8ff"
-
 [client]
 toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap, sans-serif"
+primaryColor = "#00806a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f4"
+textColor = "#14201f"
+borderColor = "#dfe6e4"
+baseFontSize = 15
+baseRadius = "0.6rem"
+headingFontSizes = ["1.9rem", "1.4rem", "1.1rem"]
+headingFontWeights = [700, 700, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 700
+dataframeHeaderBackgroundColor = "#f6f9f8"
+paddingTop = "4rem"
