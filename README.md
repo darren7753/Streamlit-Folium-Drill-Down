@@ -115,3 +115,7 @@ Or with pip: `pip install -r requirements.txt && streamlit run app.py`.
 Boundaries: Indonesian district boundaries (2024) from LapakGIS, converted to TopoJSON.
 
 Tested with Python 3.12, Streamlit 1.68, streamlit-folium 0.28 and folium 1.0.
+
+## License
+
+[MIT](LICENSE) © Mathew Darren Kusuma. This covers the code; the boundary data comes from LapakGIS and may have its own terms.
