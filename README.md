@@ -118,4 +118,4 @@ Tested with Python 3.12, Streamlit 1.68, streamlit-folium 0.28 and folium 1.0.
 
 ## License
 
-[MIT](LICENSE) © Mathew Darren Kusuma. This covers the code; the boundary data comes from LapakGIS and may have its own terms.
+The code is released under the [MIT License](LICENSE), © Mathew Darren Kusuma. It covers the code only, not the boundary data from LapakGIS, which belong to their owners and keep their own terms.
